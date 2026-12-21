@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "folder-navigator"
+version = "0.1.0"
+description = "Search project folders and open one in VS Code or Cursor."
+authors = [
+    { name = "Subkhon Amrulloev", email = "subkhon.amrulloev@msci.com" }
+]
+readme = "README.md"
+requires-python = ">=3.14"
+
+# Runtime / production dependencies only
+dependencies = [
+]
+
+# Optional / dev dependencies (for development, tests, linting, CI)
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",        # tests
+    "pytest-cov",         # coverage
+    "tox",                # test matrix
+    "black",              # formatter
+    "isort",              # import sorting
+    "flake8",             # lint
+    "mypy",               # static type checks
+    "pre-commit",         # git hooks
+    "setuptools",
+    "build",
+    "ruff",
+    "wheel"
+]
+
+# You can add more extras, e.g. for docs or benchmarking:
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+]
+
+[project.gui-scripts]
+folder-navigator = "folder_navigator.app:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["test*"]
+
+[tool.uv.sources]
+private-pypi = { url = "https://pnv-it-lreg0001.mgmt.msci.org/repository/pypi/simple" }
+
+[tool.uv.pip]
+index-url = "https://pnv-it-lreg0001.mgmt.msci.org/repository/pypi/simple"
+find-links = ["./py_wheels/"]
+extra-index-url = []
+no-index = false
